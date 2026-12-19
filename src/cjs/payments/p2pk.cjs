@@ -84,7 +84,7 @@ function p2pk(a, opts) {
   const _chunks = lazy.value(() => {
     return bscript.decompile(a.input);
   });
-  const network = a.network || networks_js_1.bitcoin;
+  const network = a.network || networks_js_1.triangles;
   const o = { name: 'p2pk', network };
   lazy.prop(o, 'output', () => {
     if (!a.pubkey) return;
@@ -101,10 +101,6 @@ function p2pk(a, opts) {
   lazy.prop(o, 'input', () => {
     if (!a.signature) return;
     return bscript.compile([a.signature]);
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
   // extended validation
   if (opts.validate) {

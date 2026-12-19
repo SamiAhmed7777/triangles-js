@@ -96,7 +96,7 @@ function p2pkh(a, opts) {
   const _chunks = lazy.value(() => {
     return bscript.decompile(a.input);
   });
-  const network = a.network || networks_js_1.bitcoin;
+  const network = a.network || networks_js_1.triangles;
   const o = { name: 'p2pkh', network };
   lazy.prop(o, 'address', () => {
     if (!o.hash) return;
@@ -132,10 +132,6 @@ function p2pkh(a, opts) {
     if (!a.pubkey) return;
     if (!a.signature) return;
     return bscript.compile([a.signature, a.pubkey]);
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
   // extended validation
   if (opts.validate) {

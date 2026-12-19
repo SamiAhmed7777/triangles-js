@@ -1,28 +1,18 @@
 /**
- * Provides functionality for creating and managing Bitcoin payment objects.
+ * Payment objects for Triangles output types.
  *
- * This module supports multiple Bitcoin address types for payments, including:
- * - P2PKH (Pay-to-PubKey-Hash)
- * - P2SH (Pay-to-Script-Hash)
- * - P2WPKH (Pay-to-Witness-PubKey-Hash)
- * - P2WSH (Pay-to-Witness-Script-Hash)
- * - P2TR (Taproot)
- *
- * The `Payment` interface defines the structure of a payment object used for constructing various
- * payment types, with fields for signatures, public keys, redeem scripts, and more.
+ * Triangles script is the original Bitcoin script: P2PK, P2PKH, P2SH
+ * multisig and OP_RETURN data outputs. There is no segwit and no taproot, so
+ * p2wpkh / p2wsh / p2tr do not exist here.
  *
  * @packageDocumentation
  */
 import { Network } from '../networks.js';
-import { Taptree } from '../types.js';
 import { p2data as embed } from './embed.js';
 import { p2ms } from './p2ms.js';
 import { p2pk } from './p2pk.js';
 import { p2pkh } from './p2pkh.js';
 import { p2sh } from './p2sh.js';
-import { p2wpkh } from './p2wpkh.js';
-import { p2wsh } from './p2wsh.js';
-import { p2tr } from './p2tr.js';
 
 export interface Payment {
   name?: string;
@@ -34,15 +24,12 @@ export interface Payment {
   pubkeys?: Uint8Array[];
   input?: Uint8Array;
   signatures?: Uint8Array[];
-  internalPubkey?: Uint8Array;
   pubkey?: Uint8Array;
   signature?: Uint8Array;
   address?: string;
   hash?: Uint8Array;
   redeem?: Payment;
   redeemVersion?: number;
-  scriptTree?: Taptree;
-  witness?: Uint8Array[];
 }
 
 export type PaymentCreator = (a: Payment, opts?: PaymentOpts) => Payment;
@@ -58,7 +45,4 @@ export type StackElement = Uint8Array | number;
 export type Stack = StackElement[];
 export type StackFunction = () => Stack;
 
-export { embed, p2ms, p2pk, p2pkh, p2sh, p2wpkh, p2wsh, p2tr };
-
-// TODO
-// witness commitment
+export { embed, p2ms, p2pk, p2pkh, p2sh };

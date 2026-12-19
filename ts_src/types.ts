@@ -47,46 +47,6 @@ export function isPoint(p: Uint8Array | number | undefined | null): boolean {
   return false;
 }
 
-export interface XOnlyPointAddTweakResult {
-  parity: 1 | 0;
-  xOnlyPubkey: Uint8Array;
-}
-
-export interface Tapleaf {
-  output: Uint8Array;
-  version?: number;
-}
-
-export const TAPLEAF_VERSION_MASK = 0xfe;
-export function isTapleaf(o: any): o is Tapleaf {
-  if (!o || !('output' in o)) return false;
-  if (!(o.output instanceof Uint8Array)) return false;
-  if (o.version !== undefined)
-    return (o.version & TAPLEAF_VERSION_MASK) === o.version;
-  return true;
-}
-
-/**
- * Binary tree repsenting script path spends for a Taproot input.
- * Each node is either a single Tapleaf, or a pair of Tapleaf | Taptree.
- * The tree has no balancing requirements.
- */
-export type Taptree = [Taptree | Tapleaf, Taptree | Tapleaf] | Tapleaf;
-
-export function isTaptree(scriptTree: any): scriptTree is Taptree {
-  if (!Array.isArray(scriptTree)) return isTapleaf(scriptTree);
-  if (scriptTree.length !== 2) return false;
-  return scriptTree.every((t: any) => isTaptree(t));
-}
-
-export interface TinySecp256k1Interface {
-  isXOnlyPoint(p: Uint8Array): boolean;
-  xOnlyPointAddTweak(
-    p: Uint8Array,
-    tweak: Uint8Array,
-  ): XOnlyPointAddTweakResult | null;
-}
-
 export const Buffer256bitSchema = NBufferSchemaFactory(32);
 export const Hash160bitSchema = NBufferSchemaFactory(20);
 export const Hash256bitSchema = NBufferSchemaFactory(32);

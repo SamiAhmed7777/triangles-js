@@ -53,13 +53,10 @@ exports.NullablePartial =
   exports.Hash256bitSchema =
   exports.Hash160bitSchema =
   exports.Buffer256bitSchema =
-  exports.TAPLEAF_VERSION_MASK =
   exports.NBufferSchemaFactory =
     void 0;
 exports.stacksEqual = stacksEqual;
 exports.isPoint = isPoint;
-exports.isTapleaf = isTapleaf;
-exports.isTaptree = isTaptree;
 const tools = __importStar(require('uint8array-tools'));
 const v = __importStar(require('valibot'));
 const ZERO32 = new Uint8Array(32);
@@ -101,19 +98,6 @@ function isPoint(p) {
   if (tools.compare(y, EC_P) >= 0) return false;
   if (t === 0x04 && p.length === 65) return true;
   return false;
-}
-exports.TAPLEAF_VERSION_MASK = 0xfe;
-function isTapleaf(o) {
-  if (!o || !('output' in o)) return false;
-  if (!(o.output instanceof Uint8Array)) return false;
-  if (o.version !== undefined)
-    return (o.version & exports.TAPLEAF_VERSION_MASK) === o.version;
-  return true;
-}
-function isTaptree(scriptTree) {
-  if (!Array.isArray(scriptTree)) return isTapleaf(scriptTree);
-  if (scriptTree.length !== 2) return false;
-  return scriptTree.every(t => isTaptree(t));
 }
 exports.Buffer256bitSchema = (0, exports.NBufferSchemaFactory)(32);
 exports.Hash160bitSchema = (0, exports.NBufferSchemaFactory)(20);

@@ -1,7 +1,7 @@
 {
-  "name": "bitcoinjs-lib",
-  "version": "7.0.5",
-  "description": "Client-side Bitcoin JavaScript library",
+  "name": "triangles-js",
+  "version": "0.1.0",
+  "description": "Client-side JavaScript library for Cryptographic Triangles (TRI): transactions, addresses, scripts and WIF",
   "type": "module",
   "main": "./src/cjs/index.cjs",
   "module": "./src/esm/index.js",
@@ -22,11 +22,11 @@
     "node": ">=18.0.0"
   },
   "keywords": [
-    "bitcoinjs",
-    "bitcoin",
-    "browserify",
+    "triangles",
+    "tRI",
+    "cryptocurrency",
     "javascript",
-    "bitcoinjs"
+    "triangles"
   ],
   "scripts": {
     "audit": "better-npm-audit audit -l high",
@@ -53,26 +53,26 @@
     "prettier": "prettier \"ts_src/**/*.ts\" \"test/**/*.ts\" --ignore-path ./.prettierignore",
     "prettierjs": "prettier \"src/**/*.js\" --ignore-path ./.prettierignore",
     "test": "npm run build && npm run format:ci && npm run lint && npm run nobuild:coverage",
-    "unit": "npm run build && npm run nobuild:unit"
+    "unit": "npm run build && npm run nobuild:unit",
+    "test:node": "npm run build && mocha test/integration/*.ts",
+    "verify:node": "node scripts/verify-with-node.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bitcoinjs/bitcoinjs-lib.git"
+    "url": "https://github.com/SamiAhmed7777/triangles-js.git"
   },
   "files": [
     "src"
   ],
   "dependencies": {
     "@noble/hashes": "^1.2.0",
-    "bech32": "^2.0.0",
-    "bip174": "^3.0.1",
     "bs58check": "^4.0.0",
     "uint8array-tools": "^0.0.10",
     "valibot": "^1.2.0",
-    "varuint-bitcoin": "^2.0.1"
+    "varuint-bitcoin": "^2.0.1",
+    "@noble/curves": "^1.9.7"
   },
   "devDependencies": {
-    "bitcoinjs-lib": ".",
     "@eslint/eslintrc": "^3.1.0",
     "@eslint/js": "^9.9.1",
     "@types/bs58": "^4.0.0",
@@ -84,30 +84,23 @@
     "@typescript-eslint/eslint-plugin": "^8.2.0",
     "@typescript-eslint/parser": "^8.2.0",
     "better-npm-audit": "^3.7.3",
-    "bip32": "^5.0.0-rc.0",
-    "bip39": "^3.1.0",
-    "bip65": "^1.0.1",
-    "bip68": "^1.0.3",
     "bs58": "^6.0.0",
-    "dhttp": "^3.0.0",
-    "ecpair": "^3.0.0-rc.0",
     "eslint": "^9.9.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "globals": "^15.9.0",
     "hoodwink": "^2.0.0",
-    "minimaldata": "^1.0.2",
     "mocha": "^10.6.0",
     "c8": "^10.1.2",
     "prettier": "^3.0.0",
     "proxyquire": "^2.0.1",
     "randombytes": "^2.1.0",
-    "regtest-client": "0.2.0",
     "rimraf": "^2.6.3",
-    "tiny-secp256k1": "^2.2.0",
     "tsx": "^4.17.0",
     "typedoc": "^0.26.6",
-    "typescript": "^5.0.4"
+    "typescript": "^5.0.4",
+    "minimaldata": "^1.0.2",
+    "triangles-js": "."
   },
   "license": "MIT"
 }

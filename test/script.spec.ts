@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import { describe, it } from 'mocha';
-import { script as bscript } from 'bitcoinjs-lib';
+import { script as bscript } from 'triangles-js';
 import fixtures from './fixtures/script.json';
 import minimalData from 'minimaldata';
 
@@ -20,8 +20,41 @@ describe('script', () => {
       }
     });
   });
-  describe.skip('isCanonicalScriptSignature', () => {
-    assert.ok(true);
+  describe('isCanonicalScriptSignature', () => {
+    const derSig =
+      '304402203ca3c554cbb625d6e5de7900138f8309b11f55355dc31bffca9d9caafb3750ac' +
+      '022078c44ebfcaf92df9e2a5d220e52e856c2243141e24cdffd405cf7f603f0a822f01';
+
+    it('accepts a DER signature with a defined hash type', () => {
+      assert.strictEqual(
+        true,
+        bscript.isCanonicalScriptSignature(tools.fromHex(derSig)),
+      );
+    });
+
+    it('rejects a missing or undefined hash type', () => {
+      assert.strictEqual(
+        false,
+        bscript.isCanonicalScriptSignature(tools.fromHex(derSig).slice(0, -1)),
+      );
+      assert.strictEqual(
+        false,
+        bscript.isCanonicalScriptSignature(
+          Uint8Array.of(0x30, 0x06, 0x02, 0x01, 0x01, 0x02, 0x01, 0x01, 0x00),
+        ),
+      );
+    });
+
+    it('rejects non-DER bytes', () => {
+      assert.strictEqual(
+        false,
+        bscript.isCanonicalScriptSignature(new Uint8Array(0)),
+      );
+      assert.strictEqual(
+        false,
+        bscript.isCanonicalScriptSignature(Uint8Array.of(0x01, 0x02, 0x03)),
+      );
+    });
   });
 
   describe('fromASM/toASM', () => {

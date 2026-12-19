@@ -1,4 +1,4 @@
-import { bitcoin as BITCOIN_NETWORK } from '../networks.js';
+import { triangles as TRIANGLES_NETWORK } from '../networks.js';
 import * as bscript from '../script.js';
 import { BufferSchema, isPoint } from '../types.js';
 import { Payment, PaymentOpts, StackFunction } from './index.js';
@@ -46,7 +46,7 @@ export function p2pk(a: Payment, opts?: PaymentOpts): Payment {
     return bscript.decompile(a.input!);
   }) as StackFunction;
 
-  const network = a.network || BITCOIN_NETWORK;
+  const network = a.network || TRIANGLES_NETWORK;
   const o: Payment = { name: 'p2pk', network };
 
   lazy.prop(o, 'output', () => {
@@ -64,10 +64,6 @@ export function p2pk(a: Payment, opts?: PaymentOpts): Payment {
   lazy.prop(o, 'input', () => {
     if (!a.signature) return;
     return bscript.compile([a.signature]);
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
 
   // extended validation

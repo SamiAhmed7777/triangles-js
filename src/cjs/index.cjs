@@ -44,12 +44,11 @@ var __importStar =
     return result;
   };
 Object.defineProperty(exports, '__esModule', { value: true });
-exports.initEccLib =
+exports.COIN =
   exports.Transaction =
   exports.opcodes =
-  exports.toXOnly =
-  exports.Psbt =
-  exports.Block =
+  exports.wif =
+  exports.signing =
   exports.script =
   exports.payments =
   exports.networks =
@@ -66,26 +65,10 @@ const payments = __importStar(require('./payments/index.cjs'));
 exports.payments = payments;
 const script = __importStar(require('./script.cjs'));
 exports.script = script;
-var block_js_1 = require('./block.cjs');
-Object.defineProperty(exports, 'Block', {
-  enumerable: true,
-  get: function () {
-    return block_js_1.Block;
-  },
-});
-var psbt_js_1 = require('./psbt.cjs');
-Object.defineProperty(exports, 'Psbt', {
-  enumerable: true,
-  get: function () {
-    return psbt_js_1.Psbt;
-  },
-});
-Object.defineProperty(exports, 'toXOnly', {
-  enumerable: true,
-  get: function () {
-    return psbt_js_1.toXOnly;
-  },
-});
+const signing = __importStar(require('./signing.cjs'));
+exports.signing = signing;
+const wif = __importStar(require('./wif.cjs'));
+exports.wif = wif;
 /** @hidden */
 var ops_js_1 = require('./ops.cjs');
 Object.defineProperty(exports, 'opcodes', {
@@ -101,10 +84,10 @@ Object.defineProperty(exports, 'Transaction', {
     return transaction_js_1.Transaction;
   },
 });
-var ecc_lib_js_1 = require('./ecc_lib.cjs');
-Object.defineProperty(exports, 'initEccLib', {
+var signing_js_1 = require('./signing.cjs');
+Object.defineProperty(exports, 'COIN', {
   enumerable: true,
   get: function () {
-    return ecc_lib_js_1.initEccLib;
+    return signing_js_1.COIN;
   },
 });

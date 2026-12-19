@@ -1,64 +1,35 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', { value: true });
-exports.testnet = exports.regtest = exports.bitcoin = void 0;
+exports.testnet = exports.triangles = void 0;
 /**
- * Represents the Bitcoin network configuration.
+ * Triangles mainnet.
  */
-exports.bitcoin = {
+exports.triangles = {
   /**
-   * The message prefix used for signing Bitcoin messages.
+   * The message prefix used for signing Triangles messages. The leading byte
+   * is the varstring length of the magic (26 = 0x1a).
    */
-  messagePrefix: '\x18Bitcoin Signed Message:\n',
+  messagePrefix: '\x1aTriangles Signed Message:\n',
   /**
-   * The Bech32 prefix used for Bitcoin addresses.
-   */
-  bech32: 'bc',
-  /**
-   * The BIP32 key prefixes for Bitcoin.
+   * BIP32 extended key prefixes. Triangles does not define its own xpub/xprv
+   * version bytes, so the BIP32 defaults apply.
    */
   bip32: {
-    /**
-     * The public key prefix for BIP32 extended public keys.
-     */
     public: 0x0488b21e,
-    /**
-     * The private key prefix for BIP32 extended private keys.
-     */
     private: 0x0488ade4,
   },
-  /**
-   * The prefix for Bitcoin public key hashes.
-   */
-  pubKeyHash: 0x00,
-  /**
-   * The prefix for Bitcoin script hashes.
-   */
-  scriptHash: 0x05,
-  /**
-   * The prefix for Bitcoin Wallet Import Format (WIF) private keys.
-   */
-  wif: 0x80,
+  /** P2PKH version byte (0x41). */
+  pubKeyHash: 0x41,
+  /** P2SH version byte (0x1c). */
+  scriptHash: 0x1c,
+  /** WIF version byte (0xc1). */
+  wif: 0xc1,
 };
 /**
- * Represents the regtest network configuration.
- */
-exports.regtest = {
-  messagePrefix: '\x18Bitcoin Signed Message:\n',
-  bech32: 'bcrt',
-  bip32: {
-    public: 0x043587cf,
-    private: 0x04358394,
-  },
-  pubKeyHash: 0x6f,
-  scriptHash: 0xc4,
-  wif: 0xef,
-};
-/**
- * Represents the testnet network configuration.
+ * Triangles testnet (`trianglesd -testnet`).
  */
 exports.testnet = {
-  messagePrefix: '\x18Bitcoin Signed Message:\n',
-  bech32: 'tb',
+  messagePrefix: '\x1aTriangles Signed Message:\n',
   bip32: {
     public: 0x043587cf,
     private: 0x04358394,

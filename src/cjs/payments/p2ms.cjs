@@ -113,7 +113,7 @@ function p2ms(a, opts) {
     ),
     a,
   );
-  const network = a.network || networks_js_1.bitcoin;
+  const network = a.network || networks_js_1.triangles;
   const o = { network };
   let chunks = [];
   let decoded = false;
@@ -160,10 +160,6 @@ function p2ms(a, opts) {
   lazy.prop(o, 'input', () => {
     if (!a.signatures) return;
     return bscript.compile([OPS.OP_0].concat(a.signatures));
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
   lazy.prop(o, 'name', () => {
     if (!o.m || !o.n) return;

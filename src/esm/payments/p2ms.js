@@ -1,4 +1,4 @@
-import { bitcoin as BITCOIN_NETWORK } from '../networks.js';
+import { triangles as TRIANGLES_NETWORK } from '../networks.js';
 import * as bscript from '../script.js';
 import * as scriptNumber from '../script_number.js';
 import { BufferSchema, isPoint, stacksEqual } from '../types.js';
@@ -63,7 +63,7 @@ export function p2ms(a, opts) {
     ),
     a,
   );
-  const network = a.network || BITCOIN_NETWORK;
+  const network = a.network || TRIANGLES_NETWORK;
   const o = { network };
   let chunks = [];
   let decoded = false;
@@ -110,10 +110,6 @@ export function p2ms(a, opts) {
   lazy.prop(o, 'input', () => {
     if (!a.signatures) return;
     return bscript.compile([OPS.OP_0].concat(a.signatures));
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
   lazy.prop(o, 'name', () => {
     if (!o.m || !o.n) return;

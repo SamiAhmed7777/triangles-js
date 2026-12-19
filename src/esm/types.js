@@ -39,19 +39,6 @@ export function isPoint(p) {
   if (t === 0x04 && p.length === 65) return true;
   return false;
 }
-export const TAPLEAF_VERSION_MASK = 0xfe;
-export function isTapleaf(o) {
-  if (!o || !('output' in o)) return false;
-  if (!(o.output instanceof Uint8Array)) return false;
-  if (o.version !== undefined)
-    return (o.version & TAPLEAF_VERSION_MASK) === o.version;
-  return true;
-}
-export function isTaptree(scriptTree) {
-  if (!Array.isArray(scriptTree)) return isTapleaf(scriptTree);
-  if (scriptTree.length !== 2) return false;
-  return scriptTree.every(t => isTaptree(t));
-}
 export const Buffer256bitSchema = NBufferSchemaFactory(32);
 export const Hash160bitSchema = NBufferSchemaFactory(20);
 export const Hash256bitSchema = NBufferSchemaFactory(32);

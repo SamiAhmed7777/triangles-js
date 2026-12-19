@@ -1,5 +1,5 @@
 import * as bcrypto from '../crypto.js';
-import { bitcoin as BITCOIN_NETWORK } from '../networks.js';
+import { triangles as TRIANGLES_NETWORK } from '../networks.js';
 import * as bscript from '../script.js';
 import {
   isPoint,
@@ -58,7 +58,7 @@ export function p2pkh(a: Payment, opts?: PaymentOpts): Payment {
     return bscript.decompile(a.input!);
   }) as StackFunction;
 
-  const network = a.network || BITCOIN_NETWORK;
+  const network = a.network || TRIANGLES_NETWORK;
   const o: Payment = { name: 'p2pkh', network };
 
   lazy.prop(o, 'address', () => {
@@ -96,10 +96,6 @@ export function p2pkh(a: Payment, opts?: PaymentOpts): Payment {
     if (!a.pubkey) return;
     if (!a.signature) return;
     return bscript.compile([a.signature, a.pubkey]);
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
 
   // extended validation

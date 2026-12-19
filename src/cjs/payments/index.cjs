@@ -1,9 +1,6 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', { value: true });
-exports.p2tr =
-  exports.p2wsh =
-  exports.p2wpkh =
-  exports.p2sh =
+exports.p2sh =
   exports.p2pkh =
   exports.p2pk =
   exports.p2ms =
@@ -44,26 +41,3 @@ Object.defineProperty(exports, 'p2sh', {
     return p2sh_js_1.p2sh;
   },
 });
-const p2wpkh_js_1 = require('./p2wpkh.cjs');
-Object.defineProperty(exports, 'p2wpkh', {
-  enumerable: true,
-  get: function () {
-    return p2wpkh_js_1.p2wpkh;
-  },
-});
-const p2wsh_js_1 = require('./p2wsh.cjs');
-Object.defineProperty(exports, 'p2wsh', {
-  enumerable: true,
-  get: function () {
-    return p2wsh_js_1.p2wsh;
-  },
-});
-const p2tr_js_1 = require('./p2tr.cjs');
-Object.defineProperty(exports, 'p2tr', {
-  enumerable: true,
-  get: function () {
-    return p2tr_js_1.p2tr;
-  },
-});
-// TODO
-// witness commitment

@@ -1,14 +1,13 @@
 import * as bcrypto from '../crypto.js';
-import { bitcoin as BITCOIN_NETWORK } from '../networks.js';
+import { triangles as TRIANGLES_NETWORK } from '../networks.js';
 import * as bscript from '../script.js';
-import { BufferSchema, NBufferSchemaFactory, stacksEqual } from '../types.js';
+import { BufferSchema, NBufferSchemaFactory } from '../types.js';
 import * as lazy from './lazy.js';
 import bs58check from 'bs58check';
 import * as tools from 'uint8array-tools';
 import * as v from 'valibot';
 const OPS = bscript.OPS;
 // input: [redeemScriptSig ...] {redeemScript}
-// witness: <?>
 // output: OP_HASH160 {hash160(redeemScript)} OP_EQUAL
 /**
  * Creates a Pay-to-Script-Hash (P2SH) payment object.
@@ -34,18 +33,16 @@ export function p2sh(a, opts) {
             network: v.object({}),
             output: BufferSchema,
             input: BufferSchema,
-            witness: v.array(BufferSchema),
           }),
         ),
         input: BufferSchema,
-        witness: v.array(BufferSchema),
       }),
     ),
     a,
   );
   let network = a.network;
   if (!network) {
-    network = (a.redeem && a.redeem.network) || BITCOIN_NETWORK;
+    network = (a.redeem && a.redeem.network) || TRIANGLES_NETWORK;
   }
   const o = { network };
   const _address = lazy.value(() => {
@@ -64,7 +61,6 @@ export function p2sh(a, opts) {
       network,
       output: lastChunk === OPS.OP_FALSE ? Uint8Array.from([]) : lastChunk,
       input: bscript.compile(chunks.slice(0, -1)),
-      witness: a.witness || [],
     };
   });
   // output dependents
@@ -95,10 +91,6 @@ export function p2sh(a, opts) {
     return bscript.compile(
       [].concat(bscript.decompile(a.redeem.input), a.redeem.output),
     );
-  });
-  lazy.prop(o, 'witness', () => {
-    if (o.redeem && o.redeem.witness) return o.redeem.witness;
-    if (o.input) return [];
   });
   lazy.prop(o, 'name', () => {
     const nameParts = ['p2sh'];
@@ -155,10 +147,7 @@ export function p2sh(a, opts) {
       }
       if (redeem.input) {
         const hasInput = redeem.input.length > 0;
-        const hasWitness = redeem.witness && redeem.witness.length > 0;
-        if (!hasInput && !hasWitness) throw new TypeError('Empty input');
-        if (hasInput && hasWitness)
-          throw new TypeError('Input and witness provided');
+        if (!hasInput) throw new TypeError('Empty input');
         if (hasInput) {
           const richunks = bscript.decompile(redeem.input);
           if (!bscript.isPushOnly(richunks))
@@ -187,14 +176,6 @@ export function p2sh(a, opts) {
           throw new TypeError('Redeem.input mismatch');
       }
       checkRedeem(a.redeem);
-    }
-    if (a.witness) {
-      if (
-        a.redeem &&
-        a.redeem.witness &&
-        !stacksEqual(a.redeem.witness, a.witness)
-      )
-        throw new TypeError('Witness and redeem.witness mismatch');
     }
   }
   return Object.assign(o, a);

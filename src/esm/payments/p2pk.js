@@ -1,4 +1,4 @@
-import { bitcoin as BITCOIN_NETWORK } from '../networks.js';
+import { triangles as TRIANGLES_NETWORK } from '../networks.js';
 import * as bscript from '../script.js';
 import { BufferSchema, isPoint } from '../types.js';
 import * as lazy from './lazy.js';
@@ -37,7 +37,7 @@ export function p2pk(a, opts) {
   const _chunks = lazy.value(() => {
     return bscript.decompile(a.input);
   });
-  const network = a.network || BITCOIN_NETWORK;
+  const network = a.network || TRIANGLES_NETWORK;
   const o = { name: 'p2pk', network };
   lazy.prop(o, 'output', () => {
     if (!a.pubkey) return;
@@ -54,10 +54,6 @@ export function p2pk(a, opts) {
   lazy.prop(o, 'input', () => {
     if (!a.signature) return;
     return bscript.compile([a.signature]);
-  });
-  lazy.prop(o, 'witness', () => {
-    if (!o.input) return;
-    return [];
   });
   // extended validation
   if (opts.validate) {

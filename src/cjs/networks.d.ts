@@ -1,16 +1,18 @@
 /**
- * This module defines the network configurations for Bitcoin and its variants, including message prefixes,
- * Bech32 address format, BIP32 key derivation prefixes, and other address-related configurations.
- * It supports Bitcoin, Bitcoin testnet, and Bitcoin regtest networks.
+ * Network configurations for Cryptographic Triangles (TRI).
  *
- * Additional information on address prefixes can be found here:
- * - https://en.bitcoin.it/wiki/List_of_address_prefixes
+ * Triangles is a Bitcoin-derived chain: base58check addresses only (no segwit,
+ * no bech32), 6 decimals (COIN = 1,000,000), and a transaction format that
+ * carries an nTime field. Values below are read from the node source:
+ * - P2PKH version byte 0x41 (65)
+ * - P2SH version byte 0x1c (28)
+ * - WIF version byte 0xc1 (193)
+ * - signmessage magic "Triangles Signed Message:\n" (varstring, length 0x1a)
  *
  * @packageDocumentation
  */
 export interface Network {
     messagePrefix: string;
-    bech32: string;
     bip32: Bip32;
     pubKeyHash: number;
     scriptHash: number;
@@ -21,15 +23,11 @@ interface Bip32 {
     private: number;
 }
 /**
- * Represents the Bitcoin network configuration.
+ * Triangles mainnet.
  */
-export declare const bitcoin: Network;
+export declare const triangles: Network;
 /**
- * Represents the regtest network configuration.
- */
-export declare const regtest: Network;
-/**
- * Represents the testnet network configuration.
+ * Triangles testnet (`trianglesd -testnet`).
  */
 export declare const testnet: Network;
 export {};
